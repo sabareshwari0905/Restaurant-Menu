@@ -1,0 +1,450 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Roots & Flavours - Premium Multi-Cuisine Vegetarian Restaurant">
+    <title>Roots & Flavours | Premium Vegetarian Restaurant</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Roots <span>&</span> Flavours</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservation">Reservation</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'logout_user' %}" class="btn btn-outline">Logout</a>
+                    {% else %}
+                    <button class="btn btn-outline" id="auth-btn">Login</button>
+                    {% endif %}
+                </li>
+            </ul>
+            <div class="mobile-menu-icon"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    {% if not user.is_authenticated %}
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Taste the Difference</h1>
+            <p class="hero-subtitle">Experience a symphony of vegetarian multi-cuisine flavors in a setting designed for
+                the extraordinary.</p>
+            <a href="#reservation" class="btn btn-gold">Make a Reservation</a>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- About Section -->
+    {% if not user.is_authenticated %}
+    <section id="about" class="about section">
+        <div class="container about-container">
+            <div class="about-text">
+                <span class="section-tag">Our Story</span>
+                <h2 class="section-title">A Journey of Culinary Elegance</h2>
+                <p>Roots & Flavours brings together the heritage of authentic vegetarian cooking from around the globe.
+                    Our chefs meticulously craft dishes that are both an homage to tradition and a leap into modern
+                    gastronomy. </p>
+                <p>Immerse yourself in our dark, elegant atmosphere and embark on a sensory voyage where every bite
+                    tells a story of pure delight.</p>
+                <a href="#menu" class="link-gold">Explore Menu <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80"
+                    alt="Restaurant interior" class="about-img about-img-1">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                    alt="Exquisite dish" class="about-img about-img-2">
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Chef Recommendations -->
+    {% if not user.is_authenticated %}
+    <section id="chef-recs" class="chef-recs section bg-darker">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Signature Dishes</span>
+                <h2 class="section-title">Chef's Recommendations</h2>
+            </div>
+            <div class="recs-slider">
+                <div class="recs-track">
+                    <div class="rec-card">
+                        <img src="{% static 'img/Paneer butter masala.jpeg' %}" alt="Paneer Butter Masala">
+                        <div class="rec-content">
+                            <h3>Royal Paneer Masala</h3>
+                            <p>Rich, creamy, and undeniably luxurious. Our take on the classic North Indian delicacy.</p>
+                        </div>
+                    </div>
+                    <div class="rec-card">
+                        <img src="{% static 'img/Veg bimbap.jpeg' %}" alt="Veg Bibimbap">
+                        <div class="rec-content">
+                            <h3>Spicy Veg Bibimbap</h3>
+                            <p>A colorful medley of seasoned vegetables, rice, and our signature spicy gochujang sauce.</p>
+                        </div>
+                    </div>
+                    <div class="rec-card">
+                        <img src="{% static 'img/Margherita pizza.jpeg' %}" alt="Margherita Pizza">
+                        <div class="rec-content">
+                            <h3>Classic Margherita Pizza</h3>
+                            <p>Hand-stretched dough, fresh tomato sauce, premium mozzarella, and fragrant basil.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Navigation Buttons -->
+                <button class="slider-btn prev-btn" aria-label="Previous Slide"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-btn next-btn" aria-label="Next Slide"><i class="fas fa-chevron-right"></i></button>
+                
+                <!-- Indicators -->
+                <div class="slider-indicators">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Gastronomy</span>
+                <h2 class="section-title">Our Menu</h2>
+            </div>
+
+            {% if user.is_authenticated %}
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="indian">Indian</button>
+                <button class="filter-btn" data-filter="chinese">Chinese</button>
+                <button class="filter-btn" data-filter="italian">Italian</button>
+                <button class="filter-btn" data-filter="japanese">Japanese</button>
+                <button class="filter-btn" data-filter="korean">Korean</button>
+            </div>
+
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu Items injected via JavaScript -->
+            </div>
+            {% else %}
+            <div class="gated-menu-message text-center">
+                <i class="fas fa-lock mb-1" style="font-size: 3rem; color: var(--gold-primary);"></i>
+                <h3>Exclusive Culinary Access</h3>
+                <p>Our comprehensive multi-cuisine menu is available exclusively for our registered members.</p>
+                <button class="btn btn-gold mt-1" onclick="document.getElementById('auth-btn').click()">Login to View Menu</button>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="reservation section bg-darker">
+        <div class="container reserve-container">
+            <div class="reserve-content">
+                <span class="section-tag">Book a Table</span>
+                <h2 class="section-title">Reserve Your Experience</h2>
+                <p>Secure your spot at Roots & Flavours for an unforgettable evening of premium dining.</p>
+            </div>
+
+            {% if user.is_authenticated %}
+            <div id="table-availability-dashboard" class="availability-dashboard mb-2">
+                <div class="availability-card" data-type="type2">
+                    <span class="table-label">Small Tables (2P)</span>
+                    <span class="table-count" id="count-type2">8</span>
+                    <span class="table-status" id="status-type2">Available</span>
+                </div>
+                <div class="availability-card" data-type="type4">
+                    <span class="table-label">Medium Tables (4P)</span>
+                    <span class="table-count" id="count-type4">12</span>
+                    <span class="table-status" id="status-type4">Available</span>
+                </div>
+                <div class="availability-card" data-type="type6">
+                    <span class="table-label">Large Tables (6P)</span>
+                    <span class="table-count" id="count-type6">5</span>
+                    <span class="table-status" id="status-type6">Available</span>
+                </div>
+            </div>
+
+            <div class="reserve-form-container">
+                <form id="reservation-form" class="reservation-form">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-name">Full Name</label>
+                            <input type="text" id="res-name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="res-phone">Phone Number</label>
+                            <input type="tel" id="res-phone" required placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-email">Email Address</label>
+                            <input type="email" id="res-email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="res-guests">Number of Guests</label>
+                            <select id="res-guests" required>
+                                <option value="1">1 Person</option>
+                                <option value="2" selected>2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5 People (Upgraded to 6P Table)</option>
+                                <option value="6">6 People</option>
+                                <option value="7">7 People (6P + 2P Table)</option>
+                                <option value="8">8 People (6P + 2P Table)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-date">Date</label>
+                            <input type="date" id="res-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-time">Time</label>
+                            <input type="time" id="res-time" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold full-width">Confirm Reservation</button>
+                </form>
+            </div>
+            {% else %}
+            <div class="gated-menu-message text-center" style="margin-top: 0; background: none; border: none; backdrop-filter: none;">
+                <i class="fas fa-calendar-check mb-1" style="font-size: 3rem; color: var(--gold-primary);"></i>
+                <h3>Member Reservations</h3>
+                <p>Table bookings are available exclusively for our registered members.</p>
+                <button class="btn btn-gold mt-1" onclick="document.getElementById('auth-btn').click()">Login to Book a Table</button>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">Roots <span>&</span> Flavours</a>
+                <p>Redefining vegetarian fine dining with a global perspective and an uncompromising commitment to
+                    luxury.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reservation">Reservation</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> No.4, STK salai, Anna Nagar, Chennai - 600040</p>
+                <p><i class="fas fa-phone"></i> +91 95478 32541</p>
+                <p><i class="fas fa-envelope"></i> STKrofla0905@gmail.com</p>
+            </div>
+            <div class="footer-feedback">
+                <h3>Tell us your Emotions</h3>
+                {% if user.is_authenticated %}
+                <form action="{% url 'submit_feedback' %}" method="POST" class="feedback-form">
+                    {% csrf_token %}
+                    <textarea name="emotion" placeholder="How was your experience?" required></textarea>
+                    <button type="submit" class="btn btn-gold btn-sm">Submit</button>
+                </form>
+                {% else %}
+                <p class="small-text">Please <a href="#" onclick="document.getElementById('auth-btn').click()">Login</a> to share your feedback.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="footer-social">
+            <div class="container text-center">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Roots & Flavours. Thank you, Visit Again.</p>
+        </div>
+    </footer>
+
+    <!-- Spin the Wheel Trigger -->
+    <div class="wheel-trigger" id="wheel-trigger" title="Spin for a Discount!">
+        <i class="fas fa-gift"></i>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content auth-content">
+            <span class="close-modal" id="close-auth">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-target="login">Login</button>
+                <button class="auth-tab" data-target="register">Register</button>
+            </div>
+            <form id="login-form-django" method="POST" action="{% url 'login_user' %}" class="auth-form active">
+                {% csrf_token %}
+                <h3 class="modal-title">Welcome Back</h3>
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-gold full-width">Login</button>
+            </form>
+            <form id="register-form-django" method="POST" action="{% url 'signup' %}" class="auth-form">
+                {% csrf_token %}
+                <div class="auth-form-header">
+                    <h3 class="modal-title">Create Account</h3>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'logout_user' %}" class="logout-link-mini">Logout <i class="fas fa-sign-out-alt"></i></a>
+                    {% endif %}
+                </div>
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password1" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="password2" required placeholder="Confirm your password">
+                </div>
+                <button type="submit" class="btn btn-gold full-width">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Spin the Wheel Modal -->
+    <div class="modal-overlay" id="wheel-modal">
+        <div class="modal-content wheel-content">
+            <span class="close-modal" id="close-wheel">&times;</span>
+            <h3 class="modal-title text-center">Spin to Win!</h3>
+            <p class="text-center mb-2">Try your luck for an exclusive discount today.</p>
+            <div class="wheel-container">
+                <div class="wheel" id="spinning-wheel">
+                    <div class="wheel-section section-1"><span>10% OFF</span></div>
+                    <div class="wheel-section section-2"><span>20% OFF</span></div>
+                    <div class="wheel-section section-3"><span>Free Dessert</span></div>
+                    <div class="wheel-section section-4"><span>Free Drink</span></div>
+                    <div class="wheel-center"></div>
+                </div>
+                <div class="wheel-pointer"><i class="fas fa-caret-down"></i></div>
+            </div>
+            <button class="btn btn-gold full-width mt-2" id="spin-btn">Spin Now</button>
+            <div id="wheel-result" class="wheel-result text-center mt-2 hidden">
+                <p>Congratulations! You won: <strong id="won-prize"></strong></p>
+                <p class="small-text">Use code at checkout or show to your waiter.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-bubble" id="chatbot-bubble">
+            HI am Rofla, how can i help you
+        </div>
+        <div class="chatbot-trigger" id="chatbot-trigger">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <div>
+                    <h4>Rofla</h4>
+                    <span class="online-status">Online</span>
+                </div>
+                <div class="chatbot-actions">
+                    <button id="close-chat"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="chatbot-body" id="chatbot-body">
+                <div class="chat-msg bot">
+                    <p>Hello! I am Rofla from Roots & Flavours. How can I assist you today?</p>
+                </div>
+            </div>
+            <div class="chatbot-quick-replies">
+                <button class="quick-reply" data-reply="Home">Home</button>
+                <button class="quick-reply" data-reply="Menu">Menu</button>
+                <button class="quick-reply" data-reply="Reserve">Reserve</button>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button id="send-chat"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cuisine Info Modal (Now Globals) -->
+    <div id="cuisine-modal" class="modal-overlay">
+        <div class="modal-content cuisine-content">
+            <span class="close-modal" id="close-cuisine">&times;</span>
+            <div id="cuisine-details">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="confetti-container"></div>
+
+    <!-- Cuisine Globe Spinner -->
+    <div class="globe-spinner-container" id="globe-trigger" title="Explore Cuisine Origins">
+        <div class="globe-wrapper">
+            <div class="cuisine-globe" id="cuisine-globe">
+                <i class="fas fa-globe"></i>
+            </div>
+            <div class="spinner-label">Cuisine Explorer</div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>
